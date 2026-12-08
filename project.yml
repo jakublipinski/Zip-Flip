@@ -13,8 +13,9 @@ options:
 
 settings:
   base:
-    # Bump CURRENT_PROJECT_VERSION in both targets before every re-upload.
-    CURRENT_PROJECT_VERSION: "1"
+    # Both targets read these. scripts/bump-build.sh raises the build number;
+    # run.sh and release.sh call it before every build.
+    CURRENT_PROJECT_VERSION: "4"
     MARKETING_VERSION: "1.0.0"
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5"

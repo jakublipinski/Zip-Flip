@@ -8,7 +8,7 @@ struct AboutView: View {
     @Environment(Library.self) private var library
     @State private var confirmingForget = false
 
-    private var version: String {
+    static var version: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
@@ -23,7 +23,7 @@ struct AboutView: View {
                 Text("Zip Flip")
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(Design.teal)
-                Text(verbatim: version)
+                Text(verbatim: AboutView.version)
                     .font(.system(size: 11.5))
                     .foregroundStyle(Design.secondary)
                 #if DEBUG
@@ -46,6 +46,9 @@ struct AboutView: View {
                     PillButton(title: "Forget this sheet", look: .grey) {
                         confirmingForget = true
                     }
+                    #if DEBUG
+                    ResetAppButton()
+                    #endif
                 }
                 .padding(.top, 6)
             }

@@ -38,3 +38,10 @@ build*/
 *.log
 *.mobileprovision
 secrets.env
+
+# Exported packages kept by scripts/release.sh
+releases/
+
+# Demo video working folder (HyperFrames source, voice clips, renders); the
+# finished video is in web/video/
+video/

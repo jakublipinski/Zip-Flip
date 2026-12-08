@@ -78,6 +78,31 @@ final class DebugLinkLog {
         last = "\(stamp) \(text)"
         UserDefaults.standard.set(last, forKey: DebugLinkLog.key)
     }
+
+    func clear() {
+        last = nil
+        UserDefaults.standard.removeObject(forKey: DebugLinkLog.key)
+    }
+}
+
+/// Debug builds only: a button with a confirmation that wipes everything the
+/// app keeps (Library.resetToFreshInstall), for repeated manual test runs.
+/// Shown at the bottom of About and of the first-run screen.
+struct ResetAppButton: View {
+    @Environment(Library.self) private var library
+    @State private var confirming = false
+
+    var body: some View {
+        PillButton(title: "Reset app (Debug)", look: .grey) {
+            confirming = true
+        }
+        .confirmationDialog("Reset Zip Flip?", isPresented: $confirming, titleVisibility: .visible) {
+            Button("Reset", role: .destructive) { library.resetToFreshInstall() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text(verbatim: "Deletes the sheet, its cards and all progress, as if the app were just installed.")
+        }
+    }
 }
 
 struct DebugLinkLine: View {

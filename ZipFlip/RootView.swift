@@ -111,6 +111,10 @@ struct FirstRunView: View {
                 }
                 .padding(.top, 6)
                 DebugLinkLine()
+                ResetAppButton()
+                Text(verbatim: "Version \(AboutView.version)")
+                    .font(.system(size: 10))
+                    .foregroundStyle(Design.secondary)
                 #endif
             }
             .multilineTextAlignment(.center)

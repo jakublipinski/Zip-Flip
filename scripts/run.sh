@@ -22,6 +22,11 @@ source ./secrets.env
 LOG=run.log
 : > "$LOG"
 
+# Every build that goes onto a watch gets a build number of its own, so a
+# tester can check in About that they have the latest one.
+VERSION=$(scripts/bump-build.sh)
+echo "version $VERSION"
+
 echo "generating project"
 xcodegen generate >> "$LOG" 2>&1
 
@@ -43,7 +48,7 @@ fi
 echo "installing on watch $WATCH_UDID"
 for attempt in 1 2 3 4 5; do
   if xcrun devicectl device install app --device "$WATCH_UDID" "$APP" >> "$LOG" 2>&1; then
-    echo "installed"
+    echo "installed version $VERSION; About on the watch should show the same"
     exit 0
   fi
   echo "install attempt $attempt failed; is the watch awake, unlocked, on Wi-Fi and near the Mac? retrying in 10 s"

@@ -41,6 +41,10 @@ final class Library {
         self.client = SheetClient(transport: transport, cache: SheetCache(layout: layout))
         self.store = ProgressStore(layout: layout)
         self.defaults = defaults
+        #if DEBUG
+        // Debug builds only: -zfReset YES wipes everything before the app starts.
+        if defaults.bool(forKey: "zfReset") { Library.wipeStoredState(root: root, defaults: defaults) }
+        #endif
         // A launch argument -spreadsheetID <id> wins for one launch (screenshots, debugging).
         if let id = defaults.string(forKey: Library.spreadsheetKey), Links.isSpreadsheetID(id) {
             spreadsheetID = id
@@ -97,6 +101,28 @@ final class Library {
         progress = [:]
         refreshState = .idle
     }
+
+    #if DEBUG
+    /// Debug builds only: puts the app back to its freshly installed state for
+    /// a manual test run. Deletes every spreadsheet folder (cards, tab lists,
+    /// progress), the app's whole defaults domain and the URL cache.
+    func resetToFreshInstall() {
+        Library.wipeStoredState(root: Library.defaultRoot, defaults: defaults)
+        DebugLinkLog.shared.clear()
+        spreadsheetID = nil
+        cached = nil
+        progress = [:]
+        refreshState = .idle
+    }
+
+    private static func wipeStoredState(root: URL, defaults: UserDefaults) {
+        try? FileManager.default.removeItem(at: root)
+        if let bundleID = Bundle.main.bundleIdentifier {
+            defaults.removePersistentDomain(forName: bundleID)
+        }
+        URLCache.shared.removeAllCachedResponses()
+    }
+    #endif
 
     func refresh(reason: RefreshReason) {
         guard let id = spreadsheetID, refreshState != .refreshing else { return }
