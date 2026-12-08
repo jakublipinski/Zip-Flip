@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zip Flip — flashcards from Google Sheets, for Apple Watch</title>
-<meta name="description" content="Zip Flip turns a Google Sheet into flashcards on an Apple Watch. Share the sheet by link, send the link to the watch, flip. No iPhone, no account, no sign-in.">
+<meta name="description" content="Zip Flip puts flashcards on an Apple Watch. Missed cards come back until they stick, known cards wait longer each time. The cards come from a Google Sheet. No iPhone, no account, no sign-in. Pay once, $4.99.">
 <link rel="canonical" href="https://zip-flip.app/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zip-flip.app/">
 <meta property="og:title" content="Zip Flip — flashcards from Google Sheets, for Apple Watch">
-<meta property="og:description" content="Keep your cards in a sheet. Share it by link. Send the link to the watch. No iPhone, no account, no sign-in.">
+<meta property="og:description" content="Flashcards on the wrist. Missed cards come back until they stick. The cards come from a Google Sheet. No iPhone, no account, no sign-in. Pay once, $4.99.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="fonts/newsreader.css">
 <link rel="stylesheet" href="style.css">
@@ -29,14 +29,15 @@
   <section class="wrap" style="padding:clamp(40px,9vh,100px) clamp(20px,5vw,48px) clamp(48px,8vh,88px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(40px,6vw,80px)">
     <div style="flex:1 1 380px;max-width:560px">
       <div class="eyebrow" style="margin-bottom:18px">FOR APPLE WATCH</div>
-      <h1 class="serif" style="margin:0;font-weight:300;font-size:clamp(42px,6.4vw,76px);line-height:1.06;letter-spacing:-0.01em;color:#EDE7DB;text-wrap:balance">Flashcards from Google Sheets.</h1>
-      <p style="margin:26px 0 0;font-size:clamp(17px,1.8vw,20px);line-height:1.6;max-width:44ch;color:#B8B2A6">Keep your cards in a sheet. Share it by link. Send the link to the watch. No iPhone, no account, no sign-in.</p>
+      <h1 class="serif" style="margin:0;font-weight:300;font-size:clamp(42px,6.4vw,76px);line-height:1.06;letter-spacing:-0.01em;color:#EDE7DB;text-wrap:balance">Flashcards on the wrist.</h1>
+      <p style="margin:26px 0 0;font-size:clamp(17px,1.8vw,20px);line-height:1.6;max-width:44ch;color:#B8B2A6">Read the card, tap to flip, check the answer. Missed cards come back until they stick. Spanish words, times tables, anything worth learning, a few minutes at a time.</p>
+      <p style="margin:14px 0 0;font-size:clamp(15px,1.5vw,17px);line-height:1.6;max-width:46ch;color:#9D968A">The cards come from a Google Sheet. No iPhone, no account, no sign-in.</p>
       <div style="display:flex;align-items:center;gap:20px;margin-top:36px;flex-wrap:wrap">
         <a href="#get" class="badge" aria-label="Coming soon to the App Store">
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span style="display:flex;flex-direction:column;align-items:flex-start"><span class="l1">Coming soon to the</span><span class="l2">App Store</span></span>
         </a>
-        <span style="font-size:14px;color:#8A8378">Open source · Apache 2.0</span>
+        <span style="font-size:14px;color:#8A8378">Pay once · $4.99</span>
       </div>
       <p style="margin:18px 0 0;font-size:14px;color:#8A8378">Requires Apple Watch with watchOS 10 or later. There is no iPhone app to install.</p>
     </div>
@@ -49,9 +50,9 @@
         <div class="screen">
           <div class="bar"><span style="color:#8E8E93">4 of 20</span><span style="color:#fff">9:41</span></div>
           <div class="face">
-            <span style="font-size:17px;color:#8E8E93">el perro</span>
+            <span style="font-size:17px;color:#8E8E93">the dog</span>
             <span style="width:32px;height:2px;border-radius:1px;background:#3A3A3C"></span>
-            <span style="font-size:31px;font-weight:600;line-height:1.15;color:#fff">the dog</span>
+            <span style="font-size:31px;font-weight:600;line-height:1.15;color:#fff">el perro</span>
           </div>
           <div class="answers">
             <div style="background:#1C1C1E;color:#EBEBF0">Again</div>
@@ -75,13 +76,37 @@
     </div>
   </section>
 
+  <!-- Why it works: the learning loop first, the setup after -->
+  <section class="wrap rule" style="padding:clamp(56px,9vh,100px) clamp(20px,5vw,48px)">
+    <div class="eyebrow" style="margin-bottom:22px">WHY IT STICKS</div>
+    <p class="serif" style="margin:0 0 44px;font-weight:300;font-size:clamp(26px,3.2vw,38px);line-height:1.3;color:#EDE7DB;max-width:26ch;text-wrap:balance">Short rounds, at the right moment, wherever you are.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:36px 40px">
+      <div>
+        <div class="beat-t" style="margin-top:0">Missed cards come back</div>
+        <div class="beat-d">Tap Again and the card returns later in the same round, and keeps returning until you get it.</div>
+      </div>
+      <div>
+        <div class="beat-t" style="margin-top:0">Known cards wait longer</div>
+        <div class="beat-d">Each Got it doubles the wait: tomorrow, then two days, four, eight, up to four months. Today's round holds only what is due, plus up to five new cards a day in each deck.</div>
+      </div>
+      <div>
+        <div class="beat-t" style="margin-top:0">On the go, no iPhone</div>
+        <div class="beat-d">It runs on the watch alone and keeps working offline. On the bus, in the back seat, in a waiting room.</div>
+      </div>
+      <div>
+        <div class="beat-t" style="margin-top:0">A minute is enough</div>
+        <div class="beat-d">A round is at most twenty cards. Flip, check, tap Got it or Again, and get on with the day.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- How it works -->
   <section class="wrap rule" style="padding:clamp(56px,9vh,100px) clamp(20px,5vw,48px)">
     <div class="eyebrow" style="margin-bottom:40px">HOW IT WORKS</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:36px 44px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:36px 40px">
       <div>
         <div class="beat-n">i</div>
-        <div class="beat-t">Make the sheet</div>
+        <div class="beat-t">Write the cards in a sheet</div>
         <div class="beat-d">One tab per deck. Column A is the front of the card, column B is the back. Name the tabs the way you want the decks named.</div>
       </div>
       <div>
@@ -91,13 +116,13 @@
       </div>
       <div>
         <div class="beat-n">iii</div>
-        <div class="beat-t">Send the link to the watch</div>
-        <div class="beat-d">Make the Zip Flip link below and send it in Messages. Tapped on the watch, it opens the app and every tab shows up as a deck.</div>
+        <div class="beat-t">Send the link once</div>
+        <div class="beat-d">Make the Zip Flip link below and send it to the watch in Messages. One tap there opens the app, and every tab shows up as a deck.</div>
       </div>
       <div>
         <div class="beat-n">iv</div>
-        <div class="beat-t">Flip</div>
-        <div class="beat-d">Read the front, tap, check the back. Got it or Again. Cards you know come back later and later; cards you miss come back tomorrow.</div>
+        <div class="beat-t">Update the sheet anytime</div>
+        <div class="beat-d">Add or fix cards in the sheet. The watch picks up the changes within a few hours, or straight away with Refresh. No new link needed.</div>
       </div>
     </div>
   </section>
@@ -141,7 +166,8 @@
   <section id="get" class="wrap rule" style="padding:clamp(64px,11vh,120px) clamp(20px,5vw,48px) clamp(48px,8vh,80px);text-align:center">
     <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true"><rect x="24" y="36" width="52" height="38" rx="7" fill="#6EB6CF"/><g transform="rotate(-14 50 46)"><rect x="24" y="27" width="52" height="38" rx="7" fill="#6EB6CF" stroke="#000" stroke-width="4"/></g></svg>
     <p class="serif" style="margin:24px 0 0;font-weight:300;font-size:clamp(28px,3.4vw,40px);color:#EDE7DB">Know zip? Flip.</p>
-    <p style="margin:14px 0 0;font-size:16px;color:#9D968A">Zip Flip is being built in the open and is not on the App Store yet. Install it on the watch, from the watch, when it is. Then send it a link.</p>
+    <p style="margin:14px 0 0;font-size:16px;color:#9D968A">$4.99, one time. No subscription, no ads, nothing to unlock later. If it isn't for you, <a href="support.html#refund" style="color:#8A8378;text-decoration:underline">Apple will refund it</a>.</p>
+    <p style="margin:10px 0 0;font-size:16px;color:#9D968A">Zip Flip is being built in the open and is not on the App Store yet. Install it on the watch, from the watch, when it is. Then send it a link.</p>
     <div style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:32px">
       <a href="https://github.com/jakublipinski/Zip-Flip" class="badge" aria-label="Follow the project on GitHub">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
