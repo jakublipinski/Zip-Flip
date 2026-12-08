@@ -1,8 +1,9 @@
 /* Zip Flip — shared styles. Same bones as Silent Bell (silentbell.app): black
    ground, warm greys, Newsreader for display lines, system sans for the rest.
    Newsreader is self-hosted (fonts/newsreader.css) so visitors' addresses are
-   not handed to a font service. This stylesheet, the font files and count.js
-   are the only assets the pages request. */
+   not handed to a font service. This stylesheet, the font files, count.js
+   and the self-hosted demo video in video/ are the only assets the pages
+   request. */
 
 body {
   margin: 0;

@@ -62,16 +62,16 @@
     </div>
   </section>
 
-  <!-- Demo video slot. Replaced by a self-hosted <video> with a poster once recorded. -->
+  <!-- Demo video: self-hosted, no third-party player. Source in video/ (HyperFrames). Subtitles are burned in. -->
   <section class="wrap rule" style="padding:clamp(56px,9vh,100px) clamp(20px,5vw,48px)">
     <div class="eyebrow" style="margin-bottom:28px">SEE IT</div>
     <div style="max-width:960px;margin:0 auto">
       <div class="video" id="demo">
-        <div class="play" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M10 6 L24 15 L10 24 Z" fill="#0B1A20"/></svg></div>
-        <p class="serif" style="margin:0;font-weight:300;font-size:clamp(22px,3vw,34px);line-height:1.25;color:#EDE7DB;text-wrap:balance">From sheet to wrist in sixty seconds.</p>
-        <span style="font-size:13px;letter-spacing:.1em;color:#8A8378;border:1px dashed #4F4A41;border-radius:20px;padding:8px 16px">DEMO VIDEO COMING</span>
+        <video src="video/zip-flip-demo.mp4" poster="video/zip-flip-demo-poster.jpg" width="1920" height="1080"
+               controls muted autoplay loop playsinline preload="metadata"
+               aria-label="Zip Flip in 25 seconds: flashcards flipping on the watch, cards written in a Google Sheet, the link sent to the watch once, and a new card arriving after the sheet is updated."></video>
       </div>
-      <p style="margin:18px auto 0;font-size:15px;line-height:1.6;color:#9D968A;max-width:60ch;text-align:center">Making the sheet, sharing it by link, sending the link to the watch, and the first flip. No sound needed.</p>
+      <p style="margin:18px auto 0;font-size:15px;line-height:1.6;color:#9D968A;max-width:60ch;text-align:center">Flipping cards on the watch, writing them in a sheet, and sending the link once. Subtitled; turn the sound on for the voice.</p>
     </div>
   </section>
 
