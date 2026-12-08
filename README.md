@@ -4,11 +4,11 @@ Flashcards on your wrist, fed by a Google Sheet.
 
 Zip Flip is an independent watchOS app. It does not need an iPhone, so it runs on an Apple Watch that was set up for a child through Apple Watch For Your Kids (formerly Family Setup). You keep your cards in a Google Sheet, share the sheet by link, send the link to the watch, and flip.
 
-**Status:** design stage, November 2026. No app code yet. This README is the design record and will grow with the project.
+**Status:** December 2026. The app runs on a real Apple Watch and is being prepared for the App Store. This README is the design record and grows with the project.
 
-Website: https://zip-flip.app (coming)
+Website: https://zip-flip.app
 
-## How it will work
+## How it works
 
 1. Put your cards in a Google Sheet, one tab per deck. Column A is the front of the card, column B is the back.
 2. Share the sheet as "Anyone with the link" (viewer).
@@ -188,7 +188,23 @@ Matching happens on the tapped URL before any request reaches the site, so an in
 
 **Why.** More apps are planned. A shared look costs nothing on a one-person team and lets each app vouch for the others. The icon rules come from App Review experience: a watchOS icon is masked to a circle on a black honeycomb, so a dark field has no visible edge and gets rejected as a placeholder.
 
-**Consequences.** The website reuses Silent Bell's page skeleton, self-hosted fonts and cookie-free GoatCounter visit counting, with a separate GoatCounter site for Zip Flip, disclosed on the privacy page. The app itself stays free of analytics (decision 8). The hero line is the descriptive "Flashcards from Google Sheets."; "Know zip? Flip." closes the page. The home page carries a slot for a short demo video, self-hosted rather than embedded from a video platform, and a link maker that turns a pasted Google Sheets address into a Zip Flip link inside the browser. The icon glyph is two cards with the top one caught mid-turn, dark on the teal field (chosen 2026-11-01 from three directions). Design boards live in a private design canvas, not in the repository; the production assets (SwiftUI views, the icon rendered by a script, the web folder) are built from the approved boards.
+**Consequences.** The website reuses Silent Bell's page skeleton, self-hosted fonts and cookie-free GoatCounter visit counting, with a separate GoatCounter site for Zip Flip, disclosed on the privacy page. The app itself stays free of analytics (decision 8). The hero line was first the descriptive "Flashcards from Google Sheets." and is now "Flashcards on the wrist." (decision 18); "Know zip? Flip." closes the page. The home page carries a slot for a short demo video, self-hosted rather than embedded from a video platform, and a link maker that turns a pasted Google Sheets address into a Zip Flip link inside the browser. The icon glyph is two cards with the top one caught mid-turn, dark on the teal field (chosen 2026-11-01 from three directions). Design boards live in a private design canvas, not in the repository; the production assets (SwiftUI views, the icon rendered by a script, the web folder) are built from the approved boards.
+
+### 18. The website and the demo video lead with learning, not setup (2026-12-08)
+
+**Decision.** The home page and the demo video open with the cards in use: flipping on the watch, missed cards coming back in the same round, known cards waiting longer each time, practice anywhere without an iPhone. Only after that do they show how the cards get there (a sheet, a link sent once, updates whenever). The home page has a "Why it sticks" section ahead of "How it works", and the hero line is "Flashcards on the wrist."
+
+**Why.** People decide whether they want the result before they care how it is set up. The sheet and the link are the clever part to build, not the reason to buy.
+
+**Consequences.** The demo video is about 25 seconds, narrated and subtitled, self-hosted as an MP4 under `web/video/` and played muted with controls. It was composed in HyperFrames (HTML and GSAP rendered to MP4) around real screenshots of the app from the watch simulator; the sheet and the message in it are simplified drawings, not copies of Google's or Apple's screens. The working files stay out of the repository. Every number on the page comes from the code: the 1, 2, 4 ... 128 day ladder (decision 7), five new cards per deck per day and twenty cards per session (decision 13), and a card refresh after a few hours (decision 6).
+
+### 19. Paid once, no subscription (2026-12-08)
+
+**Decision.** Zip Flip is a one-time purchase at the same price as Silent Bell, US$4.99. No subscription, no in-app purchases, no ads, no trial.
+
+**Why.** The app has no running costs: it reads the sheet straight from Google and stores everything on the watch. A subscription would charge for nothing ongoing.
+
+**Consequences.** The site states the price next to the App Store badge and explains on the support page how to ask Apple for a refund, since the developer cannot issue one.
 
 ## Non-goals for v1
 
@@ -216,7 +232,7 @@ project.yml        XcodeGen definition of the two targets; the .xcodeproj is gen
 ZipFlip/           watchOS app sources (SwiftUI)
 ZipFlipContainer/  the empty iOS container that carries the watch app to the App Store
 ZipFlipCore/       Swift package: parsers, scheduler, session planner, progress store, tested with swift test
-scripts/           run.sh, check-ui.sh, shots.sh, release.sh
+scripts/           run.sh, check-ui.sh, release.sh, bump-build.sh, shots.sh (planned)
 tools/             makeicon.swift and the simulator input helpers
 web/               static site for zip-flip.app on GitHub Pages, including the AASA file
 ```
