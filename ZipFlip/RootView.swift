@@ -101,6 +101,10 @@ struct FirstRunView: View {
                 Text("Open a Zip Flip link on this watch, for example from Messages.")
                     .font(.system(size: 13.5))
                     .foregroundStyle(Design.body)
+                PillButton(title: "Try the demo sheet", look: .teal) {
+                    library.use(spreadsheetID: Library.demoSpreadsheetID)
+                }
+                .padding(.vertical, 4)
                 Text("Make a link at zip-flip.app")
                     .font(.system(size: 11.5))
                     .foregroundStyle(Design.secondary)

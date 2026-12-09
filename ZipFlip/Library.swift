@@ -25,6 +25,11 @@ final class Library {
 
     static let spreadsheetKey = "spreadsheetID"
 
+    /// The public "Zip Flip demo" sheet (tabs Spanish and Times tables),
+    /// offered on the first-run screen so anyone, App Review included, can try
+    /// the app without making a sheet or getting a link onto the watch.
+    static let demoSpreadsheetID = "1cNZXcCzeZ38MeHd65XQtlXPENi-okP4WxD9e1AhPNMA"
+
     private(set) var spreadsheetID: String?
     private(set) var cached: CachedSpreadsheet?
     private(set) var refreshState: RefreshState = .idle
