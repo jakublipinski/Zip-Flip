@@ -4,7 +4,7 @@ Flashcards on your wrist, fed by a Google Sheet.
 
 Zip Flip is an independent watchOS app. It does not need an iPhone, so it runs on an Apple Watch that was set up for a child through Apple Watch For Your Kids (formerly Family Setup). You keep your cards in a Google Sheet, share the sheet by link, send the link to the watch, and flip.
 
-**Status:** December 2026. The app runs on a real Apple Watch and is being prepared for the App Store. This README is the design record and grows with the project.
+**Status:** December 2026. Zip Flip is [on the App Store](https://apps.apple.com/app/id6846523079). This README is the design record and grows with the project.
 
 Website: https://zip-flip.app
 

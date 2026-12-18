@@ -56,6 +56,8 @@ input::placeholder { color: #8A8378; }
   border-radius: 12px; background: #1C1C1E; border: 1px solid #2A2A2D; color: #FFFFFF; text-decoration: none;
 }
 .badge:hover { color: #FFFFFF; border-color: #3A3A3C; }
+.badge-store, .badge-store:hover { background: #6EB6CF; border-color: #6EB6CF; color: #0B1A20; }
+.badge-store:hover { background: #8FCBE0; border-color: #8FCBE0; }
 .badge .l1 { font-size: 11px; line-height: 1.15; }
 .badge .l2 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; }
 
